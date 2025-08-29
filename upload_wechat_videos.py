@@ -20,7 +20,9 @@ class WeChatVideoUploader:
         # 从 config.json 加载设置
         self.config = self._load_config()
         self.original_declaration = self.config.get('original_declaration', False)
-        self.default_publish_hour = 7  # 默认上午7点发布
+        # 从配置中获取发布时间，如果没有则默认为10点
+        self.publish_times = self.config.get('publish_times', ['10:00'])
+        self.default_publish_hour = int(self.publish_times[0].split(':')[0]) if self.publish_times else 10
         
     def _load_config(self) -> dict:
         """从 config.json 加载配置"""
